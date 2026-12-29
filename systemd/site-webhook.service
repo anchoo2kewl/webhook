@@ -1,0 +1,22 @@
+[Unit]
+Description=Update a website checkout after a GitHub push
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=ubuntu
+# WEBHOOK_SECRET, WEBHOOK_PATH, SITE_DIR, LISTEN (file mode 600, owner root)
+EnvironmentFile=/etc/site-webhook.env
+ExecStart=/usr/local/bin/site-webhook
+Restart=always
+RestartSec=5
+# The web server must be able to read new files
+UMask=0022
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/projects/nayantara-website
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
